@@ -6,7 +6,7 @@
 
 使用方法
 1.新建unity项目，导入glTFast(https://github.com/atteneder/glTFast)
-项目。这里采用install package from git url.直接复制链接https://github.com/atteneder/glTFast.git即可
+项目。在 Unity 的 Package Manager 中选择通过 Git URL 添加包，粘贴 `https://github.com/atteneder/glTFast.git`。
 
 ![image](https://github.com/user-attachments/assets/8ac86048-9e3f-49d5-b33a-73b6f99f5a3b)
 
@@ -66,6 +66,15 @@ python flask_app.py
 ![image](https://github.com/user-attachments/assets/92eb8508-75e0-4e97-8332-7762cc4d2d87)
 
 
+
+## 连接成功却看不到模型时，怎么排查？
+
+绿灯表示客户端已连接到服务器，模型还需要下载和加载。先找到这次下载的模型文件，记下文件大小，再用本地 glTF 查看器打开同一个文件。
+
+- 查看器也打不开时，先检查下载是否完整。如果拿到的是 `.gltf`，还要确认它引用的纹理和二进制文件都在相应目录。
+- 查看器能打开时，回到 Unity 检查 glTFast 的加载日志、模型尺寸和相机位置。模型轮廓正常但表面很暗时，再检查场景光照。
+
+想对照材质在环境光照下的表现，可以看 Three.js Space 的[头盔模型加载示例](https://threejs.space/work/ex-2026-threejs-08f0ff571b6b8741d2)。[glTF 加载专题](https://threejs.space/zh/technique/gltf-loaders/)还列出了纹理压缩和材质检查要点。
 
 🔥我也发布了多平台的应用程序，大家可以下载体验Windows版本！手机安卓版本，VR Meta Quest 3版本！大家可以在右侧Release下载体验。
 
